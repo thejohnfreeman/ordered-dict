@@ -1,0 +1,46 @@
+{
+  "project": {
+    "name": "ordered-dict",
+    "version": "0.1.0"
+  },
+  "libraries": [
+    {
+      "name": "ordered-dict",
+      "links": [
+        "${PROJECT_NAME}.imports.main"
+      ]
+    }
+  ],
+  "executables": [
+    {
+      "name": "ordered-dict",
+      "links": [
+        "${PROJECT_NAME}.imports.main",
+        "ordered-dict.library"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "name": "doctest",
+      "version": "2.4.8",
+      "reference": "doctest/2.4.8",
+      "file": "doctest",
+      "targets": [
+        "doctest::doctest"
+      ],
+      "groups": [
+        "test"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "ordered-dict",
+      "links": [
+        "${PROJECT_NAME}.imports.test",
+        "ordered-dict.library"
+      ]
+    }
+  ]
+}
