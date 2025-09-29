@@ -2,7 +2,4 @@
 
 namespace ordered_dict {
 
-void ordered_dict() {
-}
-
 }

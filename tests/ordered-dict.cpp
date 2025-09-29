@@ -3,6 +3,25 @@
 
 #include <ordered-dict/ordered-dict.hpp>
 
-TEST_CASE("test case please ignore") {
-    CHECK(true);
+TEST_CASE("ordered_dict") {
+
+    ordered_dict::ordered_dict<int, int> od;
+    CHECK(od.size() == 0);
+    CHECK(od.empty());
+
+    {
+        auto [it, inserted] = od.insert({1, 100});
+        CHECK(inserted);
+        CHECK(od.size() == 1);
+        CHECK(!od.empty());
+    }
+
+    {
+        auto [it, inserted] = od.insert({1, 100});
+        CHECK(!inserted);
+        CHECK(it->first == 1);
+        CHECK(it->second == 100);
+    }
+
+    od.insert({2, 200});
 }
