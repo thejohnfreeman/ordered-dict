@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cstddef> // size_t, ptrdiff_t
+#include <initializer_list>
 #include <utility> // pair
 #include <vector>
 
@@ -42,6 +43,9 @@ private:
 public:
     constexpr explicit ordered_dict(key_compare&& comp = key_compare{})
       : compare_{std::move(comp)} {}
+    constexpr explicit ordered_dict(
+        std::initializer_list<typename container_type::value_type> values
+    ) : values_(values) {}
     constexpr ordered_dict(ordered_dict const&) = default;
     constexpr ordered_dict(ordered_dict&&) noexcept = default;
     constexpr ordered_dict& operator= (ordered_dict const&) = default;
@@ -104,6 +108,11 @@ private:
     }
 
 };
+
+template <typename Key, typename Value, typename Compare>
+auto make_ordered_dict(Compare&& comp) {
+    return ordered_dict<Key, Value, Compare>(std::forward<Compare>(comp));
+}
 
 template <typename Key, typename Value, typename Compare, typename Container>
 class ordered_dict<Key, Value, Compare, Container>::inserter_t {

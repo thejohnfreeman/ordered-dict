@@ -31,6 +31,22 @@ TEST_CASE("ordered_dict") {
         rhs.insert({2, 200});
         rhs.insert({1, 100});
         CHECK(od == rhs);
-        CHECK(!(od != rhs));
+    }
+
+    {
+        decltype(od) rhs{
+            {1, 100},
+            {2, 200},
+            {3, 300},
+        };
+        CHECK(od != rhs);
+    }
+
+    {
+        using key_compare = std::greater<int>;
+        auto rhs = ordered_dict::make_ordered_dict<int, int>(key_compare{});
+        rhs.insert({1, 100});
+        rhs.insert({2, 200});
+        CHECK(rhs.begin()->first == 2);
     }
 }
