@@ -74,6 +74,18 @@ public:
         return inserter_t(*this);
     }
 
+    friend bool operator== (ordered_dict const& lhs, ordered_dict const& rhs) {
+        if (lhs.size() != rhs.size()) return false;
+        for (auto l = lhs.begin(), r = rhs.begin(); l != lhs.end(); ++l, ++r) {
+            if (*l != *r) return false;
+        }
+        return true;
+    }
+
+    friend bool operator!= (ordered_dict const& lhs, ordered_dict const& rhs) {
+        return !(lhs == rhs);
+    }
+
 private:
     template <typename Entry>
     constexpr std::pair<iterator, bool> insert_(Entry&& entry) {

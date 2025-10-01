@@ -17,11 +17,20 @@ TEST_CASE("ordered_dict") {
     }
 
     {
-        auto [it, inserted] = od.insert({1, 100});
+        auto [it, inserted] = od.insert({1, 101});
         CHECK(!inserted);
         CHECK(it->first == 1);
         CHECK(it->second == 100);
     }
 
     od.insert({2, 200});
+    CHECK(od.size() == 2);
+
+    {
+        decltype(od) rhs;
+        rhs.insert({2, 200});
+        rhs.insert({1, 100});
+        CHECK(od == rhs);
+        CHECK(!(od != rhs));
+    }
 }
