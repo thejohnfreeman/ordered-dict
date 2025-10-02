@@ -1,0 +1,62 @@
+name: test
+
+on:
+  pull_request:
+  push:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - linux-latest
+        compiler:
+          - gcc
+          - clang
+        configuration:
+          - debug
+          - release
+        cmake:
+          - 3.21.x
+          - 3.29.x
+        include:
+          - compiler: gcc
+            profile:
+              version: 13
+              cc: gcc
+              cxx: g++
+          - compiler: clang
+            profile:
+              version: 16
+              cc: clang-16
+              cxx: clang++-16
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: install tools
+        run: |
+          pipx install conan
+          pipx install cupcake
+      - uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: ${{ matrix.cmake }}
+      - name: configure Conan
+        run: |
+          conan profile detect
+          conan remote add redirectory https://conan.jfreeman.dev
+      - name: check environment
+        run: |
+          echo ${PATH} | tr ':' '\n'
+          conan --version
+          cmake --version
+          cupcake --version
+          env | sort
+      - uses: actions/checkout@v4
+      - name: test
+        run: |
+          cupcake test --${{ matrix.configuration }}
